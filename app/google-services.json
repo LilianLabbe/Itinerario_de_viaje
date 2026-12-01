@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "483786866984",
+    "project_id": "itinerarios-de-viaje-13422",
+    "storage_bucket": "itinerarios-de-viaje-13422.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:483786866984:android:1ab053b29ecf5c5a03d01d",
+        "android_client_info": {
+          "package_name": "itinerarios.de.viajes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJhRE82RMmdi2WhHnX1ofoUVOlFV6IMtQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
