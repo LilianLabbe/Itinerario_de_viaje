@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">RutaPro Viajes</string>
     <string name="desc_toggle_tema">Cambiar modo claro y oscuro</string>
+    <string name="desc_cerrar_sesion">Cerrar sesión</string>
 
     <!-- Login -->
     <string name="desc_logo">Logo de RutaPro Viajes</string>
@@ -26,6 +27,7 @@
     <string name="titulo_lista">Mis Itinerarios</string>
     <string name="btn_nuevo_viaje">+ Nuevo Viaje</string>
     <string name="btn_asistente_ia">Asistente IA</string>
+    <string name="btn_sumar_hora">+1 hora</string>
     <string name="viaje1_titulo">Escapada a Chiloé</string>
     <string name="viaje1_subtitulo">5 días • Castro, Dalcahue y Ancud</string>
     <string name="viaje2_titulo">Desierto de Atacama</string>

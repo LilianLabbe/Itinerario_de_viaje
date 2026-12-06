@@ -17,11 +17,13 @@ class IaActivity : AppCompatActivity() {
 
         btnPreguntarIa?.setOnClickListener {
             val prompt = etPromptIa?.text?.toString()?.trim().orEmpty()
-            if (prompt.isNotEmpty()) {
-                tvRespuestaIa?.text = getString(R.string.respuesta_con_prompt, prompt)
-            } else {
-                tvRespuestaIa?.setText(R.string.respuesta_ejemplo_ia)
+            if (prompt.isEmpty()) {
+                etPromptIa?.error = "Ingrese un destino o pregunta para el asistente"
+                etPromptIa?.requestFocus()
+                return@setOnClickListener
             }
+
+            tvRespuestaIa?.text = getString(R.string.respuesta_con_prompt, prompt)
         }
     }
 }

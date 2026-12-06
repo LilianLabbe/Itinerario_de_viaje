@@ -34,6 +34,15 @@
             android:contentDescription="@string/desc_toggle_tema"
             android:padding="8dp"
             android:src="@drawable/ic_modo_luna" />
+
+        <ImageButton
+            android:id="@+id/btnCerrarSesion"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/desc_cerrar_sesion"
+            android:padding="8dp"
+            android:src="@drawable/ic_cerrar" />
     </LinearLayout>
 
     <LinearLayout
@@ -65,104 +74,11 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <ScrollView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvLugares"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <!-- Tarjeta 1 -->
-            <LinearLayout
-                android:id="@+id/cardViaje1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:background="@color/fondo_tarjeta"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:id="@+id/tvViaje1Titulo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="4dp"
-                    android:text="@string/viaje1_titulo"
-                    android:textColor="@color/primario"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvViaje1Subtitulo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/viaje1_subtitulo"
-                    android:textColor="@color/texto_secundario"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <!-- Tarjeta 2 -->
-            <LinearLayout
-                android:id="@+id/cardViaje2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:background="@color/fondo_tarjeta"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:id="@+id/tvViaje2Titulo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="4dp"
-                    android:text="@string/viaje2_titulo"
-                    android:textColor="@color/primario"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvViaje2Subtitulo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/viaje2_subtitulo"
-                    android:textColor="@color/texto_secundario"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <!-- Tarjeta 3 -->
-            <LinearLayout
-                android:id="@+id/cardViaje3"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:background="@color/fondo_tarjeta"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:id="@+id/tvViaje3Titulo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="4dp"
-                    android:text="@string/viaje3_titulo"
-                    android:textColor="@color/primario"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvViaje3Subtitulo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/viaje3_subtitulo"
-                    android:textColor="@color/texto_secundario"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-        </LinearLayout>
-    </ScrollView>
+        android:layout_weight="1"
+        tools:listitem="@layout/item_lugar" />
 
 </LinearLayout>

@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:483786866984:android:1ab053b29ecf5c5a03d01d",
         "android_client_info": {
-          "package_name": "itinerarios.de.viajes"
+          "package_name": "com.example.itinerario_de_viaje"
         }
       },
       "oauth_client": [],
