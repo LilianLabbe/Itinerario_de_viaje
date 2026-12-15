@@ -11,18 +11,28 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class ListaActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
+    private lateinit var db: FirebaseFirestore
     private lateinit var lugarAdapter: LugarAdapter
     private val listaLugares = mutableListOf<Lugar>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_lista)
 
         auth = FirebaseAuth.getInstance()
+        db = FirebaseFirestore.getInstance()
+
+        if (auth.currentUser == null) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
+
+        setContentView(R.layout.activity_lista)
 
         val btnToggleTema = findViewById<ImageButton>(R.id.btnToggleTema)
         val btnCerrarSesion = findViewById<ImageButton>(R.id.btnCerrarSesion)
@@ -31,7 +41,8 @@ class ListaActivity : AppCompatActivity() {
         val rvLugares = findViewById<RecyclerView>(R.id.rvLugares)
 
         // Configuración de tema (Sol / Luna)
-        val isNightMode = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        val isNightMode =
+            (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         if (isNightMode) {
             btnToggleTema?.setImageResource(R.drawable.ic_modo_sol)
         } else {
@@ -62,70 +73,88 @@ class ListaActivity : AppCompatActivity() {
             startActivity(Intent(this, IaActivity::class.java))
         }
 
-        // Carga de datos de ejemplo
-        cargarDatosEjemplo()
-
         // Configuración del RecyclerView
-        lugarAdapter = LugarAdapter(listaLugares) { lugar ->
-            val intent = Intent(this, DetalleActivity::class.java).apply {
-                putExtra("EXTRA_NOMBRE", lugar.nombre)
-                putExtra("EXTRA_CIUDAD", lugar.ciudad)
-                putExtra("EXTRA_HORAS", lugar.horas)
-                putExtra("EXTRA_DESCRIPCION", lugar.descripcion)
+        lugarAdapter = LugarAdapter(
+            listaLugares = listaLugares,
+            onSumarHoraClick = { lugar, position ->
+                sumarHoraEnFirestore(lugar, position)
+            },
+            onFilaClick = { lugar ->
+                val intent = Intent(this, DetalleActivity::class.java).apply {
+                    putExtra("EXTRA_ID", lugar.id)
+                    putExtra("EXTRA_NOMBRE", lugar.nombre)
+                    putExtra("EXTRA_CIUDAD", lugar.ciudad)
+                    putExtra("EXTRA_HORAS", lugar.horas)
+                    putExtra("EXTRA_DESCRIPCION", lugar.descripcion)
+                }
+                startActivity(intent)
             }
-            startActivity(intent)
-        }
+        )
 
         rvLugares?.layoutManager = LinearLayoutManager(this)
         rvLugares?.adapter = lugarAdapter
     }
 
-    private fun cargarDatosEjemplo() {
-        listaLugares.clear()
-        listaLugares.add(
-            Lugar(
-                "1",
-                "Escapada a Chiloé",
-                "Castro, Dalcahue y Ancud",
-                120,
-                "Día 1: Llegada a Castro y visita a palafitos.\nDía 2: Feria artesanal de Dalcahue e Isla Quinchao.\nDía 3: Parque Nacional Chiloé en Cucao."
-            )
-        )
-        listaLugares.add(
-            Lugar(
-                "2",
-                "Desierto de Atacama",
-                "San Pedro de Atacama",
-                72,
-                "Día 1: Valle de la Luna y atardecer.\nDía 2: Geysers del Tatio al amanecer.\nDía 3: Lagunas Altiplánicas y Salar de Atacama."
-            )
-        )
-        listaLugares.add(
-            Lugar(
-                "3",
-                "Ruta Carretera Austral",
-                "Puerto Varas a Futaleufú",
-                168,
-                "Día 1: Parque Alerce Andino.\nDía 2: Navegación y Hornopirén.\nDía 3: Rafting en el Río Futaleufú."
-            )
-        )
-        listaLugares.add(
-            Lugar(
-                "4",
-                "Aventura en Pucón",
-                "Pucón y Villarrica",
-                48,
-                "Día 1: Ascenso guiado al Volcán Villarrica.\nDía 2: Relajación en Termas Geométricas y Parque Ojos del Caburgua."
-            )
-        )
-        listaLugares.add(
-            Lugar(
-                "5",
-                "Valparaíso Patrimonio",
-                "Valparaíso y Viña del Mar",
-                36,
-                "Día 1: Recorrido por Cerros Alegre, Concepción y ascensores históricos.\nDía 2: Paseo por la Quinta Vergara y borde costero."
-            )
-        )
+    override fun onResume() {
+        super.onResume()
+        cargarLugaresDesdeFirestore()
+    }
+
+    private fun cargarLugaresDesdeFirestore() {
+        val uid = auth.currentUser?.uid ?: return
+
+        db.collection("usuarios")
+            .document(uid)
+            .collection("lugares")
+            .orderBy("nombre")
+            .get()
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    listaLugares.clear()
+                    val result = task.result
+                    if (result != null) {
+                        for (doc in result) {
+                            val lugar = Lugar(
+                                id = doc.id,
+                                nombre = doc.getString("nombre") ?: "",
+                                ciudad = doc.getString("ciudad") ?: "",
+                                horas = (doc.getLong("horas") ?: 0L).toInt(),
+                                descripcion = doc.getString("descripcion") ?: ""
+                            )
+                            listaLugares.add(lugar)
+                        }
+                    }
+                    lugarAdapter.notifyDataSetChanged()
+                } else {
+                    Toast.makeText(
+                        this,
+                        "Error al cargar lugares: ${task.exception?.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+    }
+
+    private fun sumarHoraEnFirestore(lugar: Lugar, position: Int) {
+        val uid = auth.currentUser?.uid ?: return
+        val nuevasHoras = lugar.horas + 1
+
+        db.collection("usuarios")
+            .document(uid)
+            .collection("lugares")
+            .document(lugar.id)
+            .update("horas", nuevasHoras)
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    lugar.horas = nuevasHoras
+                    lugarAdapter.notifyItemChanged(position)
+                } else {
+                    Toast.makeText(
+                        this,
+                        "Error al actualizar horas: ${task.exception?.message}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
     }
 }
