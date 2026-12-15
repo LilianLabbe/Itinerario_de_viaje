@@ -1,5 +1,6 @@
 package com.example.itinerario_de_viaje
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
 import android.widget.Button
@@ -86,6 +87,10 @@ class RegistroActivity : AppCompatActivity() {
                             "¡Cuenta creada con éxito para $nombre! ($tipoViaje)",
                             Toast.LENGTH_SHORT,
                         ).show()
+                        val intent = Intent(this, ListaActivity::class.java).apply {
+                            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        }
+                        startActivity(intent)
                         finish()
                     } else {
                         val exception = task.exception
