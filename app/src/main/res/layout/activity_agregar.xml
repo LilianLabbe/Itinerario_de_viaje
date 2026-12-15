@@ -25,40 +25,40 @@
             android:textStyle="bold" />
 
         <EditText
-            android:id="@+id/etDestinoAgregar"
+            android:id="@+id/etNombreAgregar"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="12dp"
+            android:autofillHints="name"
+            android:hint="@string/hint_nombre_lugar"
+            android:inputType="textCapSentences"
+            android:textColor="@color/texto_principal"
+            android:textColorHint="@color/texto_secundario" />
+
+        <EditText
+            android:id="@+id/etCiudadAgregar"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginBottom="12dp"
             android:autofillHints="postalAddress"
-            android:hint="@string/hint_destino"
+            android:hint="@string/hint_ciudad_lugar"
             android:inputType="textCapWords"
             android:textColor="@color/texto_principal"
             android:textColorHint="@color/texto_secundario" />
 
         <EditText
-            android:id="@+id/etFechasAgregar"
+            android:id="@+id/etHorasAgregar"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginBottom="12dp"
             android:importantForAutofill="no"
-            android:hint="@string/hint_fechas"
+            android:hint="@string/hint_horas_lugar"
             android:inputType="text"
             android:textColor="@color/texto_principal"
             android:textColorHint="@color/texto_secundario" />
 
         <EditText
-            android:id="@+id/etPresupuestoAgregar"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginBottom="12dp"
-            android:importantForAutofill="no"
-            android:hint="@string/hint_presupuesto"
-            android:inputType="number"
-            android:textColor="@color/texto_principal"
-            android:textColorHint="@color/texto_secundario" />
-
-        <EditText
-            android:id="@+id/etNotasAgregar"
+            android:id="@+id/etDescripcionAgregar"
             android:layout_width="match_parent"
             android:layout_height="120dp"
             android:layout_marginBottom="24dp"
