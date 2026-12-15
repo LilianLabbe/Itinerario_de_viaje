@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 
 class LugarAdapter(
     private val listaLugares: MutableList<Lugar>,
+    private val onSumarHoraClick: (Lugar, Int) -> Unit,
     private val onFilaClick: (Lugar) -> Unit
 ) : RecyclerView.Adapter<LugarAdapter.LugarViewHolder>() {
 
@@ -32,12 +33,19 @@ class LugarAdapter(
         holder.tvHorasLugar.text = "Duración: ${lugar.horas} hrs"
 
         holder.btnSumarHora.setOnClickListener {
-            lugar.horas++
-            notifyItemChanged(position)
+            @Suppress("DEPRECATION")
+            val currentPos = holder.adapterPosition
+            if (currentPos != RecyclerView.NO_POSITION) {
+                onSumarHoraClick(listaLugares[currentPos], currentPos)
+            }
         }
 
         holder.itemView.setOnClickListener {
-            onFilaClick(lugar)
+            @Suppress("DEPRECATION")
+            val currentPos = holder.adapterPosition
+            if (currentPos != RecyclerView.NO_POSITION) {
+                onFilaClick(listaLugares[currentPos])
+            }
         }
     }
 

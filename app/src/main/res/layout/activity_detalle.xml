@@ -37,7 +37,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:text="@string/detalle_destino"
+                tools:text="@string/detalle_destino"
                 android:textColor="@color/primario"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -47,7 +47,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:text="@string/detalle_fechas"
+                tools:text="@string/detalle_fechas"
                 android:textColor="@color/texto_secundario"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -57,7 +57,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:lineSpacingExtra="4dp"
-                android:text="@string/detalle_descripcion"
+                tools:text="@string/detalle_descripcion"
                 android:textColor="@color/texto_principal"
                 android:textSize="15sp" />
         </LinearLayout>
